@@ -1,8 +1,13 @@
 import boto3 
 
-  
+from botocore.config import Config
 
-ec2 = boto3.client('ec2') 
+from botocore.exceptions import ClientError
+
+ec2 = boto3.client(
+    'ec2',
+    config=Config(connect_timeout=5, read_timeout=10),
+) 
 
   
 
@@ -12,21 +17,25 @@ def lambda_handler(event, context):
 
   
 
-    response = ec2.run_instances( 
+    try:
+        response = ec2.run_instances( 
 
-        ImageId='<INSERT_AMI_HERE>', 
+            ImageId='<INSERT_AMI_HERE>', 
 
-        InstanceType=instance_size, 
+            InstanceType=instance_size, 
 
-        MinCount=1, 
+            MinCount=1, 
 
-        MaxCount=1, 
+            MaxCount=1, 
 
-        SecurityGroupIds=['<INSERT_SECURITY_GROUP_HERE'], 
+            SecurityGroupIds=['<INSERT_SECURITY_GROUP_HERE'], 
 
-        SubnetId='<INSERT_SUBNET_HERE>' 
+            SubnetId='<INSERT_SUBNET_HERE>' 
 
-    ) 
+        ) 
+    except ClientError as error:
+        print(f"Could not create the EC2 instance: {error}")
+        response = None 
 
   
 

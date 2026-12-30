@@ -18,8 +18,7 @@
 import pandas as pd
 
 df = pd.read_csv("MOCK_DATA.csv")
-df.sort_values(by="timestamp", inplace=True)
-df
+df = df.sort_values(by="timestamp")
 
 # + id="z2wq3iLxDPIi"
 import matplotlib.pyplot as plt

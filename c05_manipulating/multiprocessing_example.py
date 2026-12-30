@@ -3,8 +3,7 @@ import multiprocessing
 def get_sum(numerical_array):
 	''' return sum of array '''
 	return sum(numerical_array)
-	'''method that calls sum method to get total sum for 1 million records 
-	'''
+
 def get_total_sum(full_array):
 	''' Initialize 4 processors '''
 	pool = multiprocessing.Pool(processes=4)
